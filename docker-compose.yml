@@ -1,0 +1,17 @@
+services:
+  coletor-clima:
+    build: .                      # constroi a imagem a partir do Dockerfile
+    image: coletor-clima:1.0
+    container_name: coletor-clima
+
+    # VOLUME COMPARTILHADO: pasta ./dados do HOST  <->  /dados do CONTAINER
+    # o CSV gerado dentro do container fica salvo na sua maquina
+    volumes:
+      - ./dados:/dados
+
+    # troque a cidade aqui, sem mexer no codigo
+    environment:
+      - CIDADE=Patrocinio-MG
+      - LATITUDE=-18.9441
+      - LONGITUDE=-46.9925
+      - FORECAST_DAYS=7
